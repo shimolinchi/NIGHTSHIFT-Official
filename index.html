@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIGHTSHIFT · 东港环路 | Windows 试玩版</title>
+<meta name="description" content="走进东港，驾驶橙色跑车，在吊机与集装箱之间跑完 1.23 公里的环路。下载 NIGHTSHIFT Windows 单人试玩版。">
+<meta name="theme-color" content="#100c09">
+<meta property="og:image" content="https://shimolinchi.github.io/NIGHTSHIFT-Official/assets/east-dock.png">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="assets/Orbitron.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/SmileySans-Oblique.ttf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="port.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 56 32"><path fill="currentColor" stroke="none" d="M0 30 14 2h10L10 30zm15 0L29 2h10L25 30zM30 30 44 2h10L40 30z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</defs></svg>
+<div class="wrap">
+<main data-screen="car">
+<div class="scene">
+ <div class="outside"><div class="photo"></div><div class="shade"></div><div class="road">
+<svg viewBox="0 0 1280 720" class="vehicle">
+<defs>
+ <linearGradient id="trail"><stop stop-color="#ff481000"/><stop offset="1" stop-color="#ff8630"/></linearGradient>
+ <linearGradient id="lane"><stop stop-color="#ff731000"/><stop offset=".46" stop-color="#ff9440"/><stop offset="1" stop-color="#ffc28c" stop-opacity=".04"/></linearGradient>
+ <radialGradient id="flare"><stop stop-color="#ffcb78"/><stop offset=".25" stop-color="#ff6814" stop-opacity=".75"/><stop offset="1" stop-color="#ff3400" stop-opacity="0"/></radialGradient>
+ <g id="rails">
+ <path d="M119 661 587 223" stroke="url(#lane)" stroke-width="2" opacity=".65"/>
+ <path d="M284 513 587 223" stroke="#ffe7b9" stroke-width="2.2" opacity=".7" class="dash"/>
+ <ellipse cx="507" cy="508" rx="59" ry="17" fill="url(#flare)" class="flare"/>
+ <path d="M387 510 502 508" stroke="url(#trail)" stroke-width="3" class="heatline"/>
+ <path d="M482 503 528 510 538 514" stroke="#ff5526" stroke-width="4" class="lit"/>
+ <path d="M482 503 528 510 538 514" stroke="#ffefc9" stroke-width="1.4"/>
+ </g>
+</defs>
+<g fill="none">
+<use href="#rails"/><use href="#rails" transform="translate(1280) scale(-1 1)"/>
+</g></svg>
+</div>
+</div>
+ <div class="inside"><div class="ticks"></div></div>
+ <canvas id="port" width="1920" height="1080" aria-hidden="true"></canvas>
+</div>
+<header>
+ <div class="id"><svg><use href="#logo"/></svg>EAST DOCK <i></i> 01</div>
+ <a class="dock" href="https://github.com/shimolinchi/NIGHTSHIFT-Official" aria-label="GitHub 项目主页">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+</header>
+<div class="title"><h1>NIGHT<span>SHIFT</span></h1><p>东港 · 单人驾驶试玩</p></div>
+<button id="map" aria-label="展开东港环路地图" aria-expanded="false" aria-controls="mapDetails">
+ <span class="route"><strong>东港环路</strong><small>查看地图</small></span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+</button>
+<div id="mapDetails" hidden>
+ <div class="route"><strong>东港环路</strong><small>01　 /　 1.23 KM</small></div>
+ <p>穿过龙门吊下的直道，沿白色边线驶过集装箱堆场，再回到起跑格。</p><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回赛车</button>
+</div>
+
+<section aria-label="下载与帮助">
+ <div class="info"><div class="status"><i></i><strong>首次公开试玩</strong><span>v0.1.0</span></div>
+ <div class="track"></div><div class="detail">Windows x64 / ZIP / 436 MB</div></div>
+ <div class="tools">
+ <button data-open="guide"><svg viewBox="0 0 24 24"><path d="M4 5h16l3 12-2 2-5-4H8l-5 4-2-2zM5 10h5M7.5 7.5v5M15 11h.8M18 9h.8"/></svg>操作指南</button>
+ <button data-open="notes"><svg viewBox="0 0 24 24"><path d="M4 2h11l5 5v15H4zM14 2v6h6M8 12h8M8 16h6"/></svg>版本说明</button>
+ </div>
+ <a id="download" class="action" href="https://github.com/shimolinchi/NIGHTSHIFT-Official/releases/download/v0.1.0/NIGHTSHIFT-0.1.0-Win64.zip"><span>下载试玩版</span><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a>
+</section>
+<div class="wipe"></div>
+</main>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+ <form method="dialog"><button aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></form>
+ <small>01　/　DRIVER GUIDE</small>
+ <h2 id="guide-title">操作指南</h2>
+ <img src="assets/paddock.png" alt="靠近车门按 F 上车" width="1280" height="720" loading="lazy">
+ <dl><dt>WASD</dt><dd>移动 / 驾驶</dd>
+ <dt>F</dt><dd>上车 / 下车</dd>
+ <dt>空格</dt><dd>跳跃 / 手刹</dd>
+ <dt>C</dt><dd>切换视角</dd>
+ <dt>R</dt><dd>回到起点</dd>
+ <dt>Esc / Q</dt><dd>暂停 / 暂停后退出</dd></dl>
+</dialog>
+<dialog id="notes" aria-labelledby="notes-title">
+ <form method="dialog"><button aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></form>
+ <small>01　/　RELEASE NOTES</small>
+ <h2 id="notes-title">东港试玩版　v0.1.0</h2>
+ <p>从码头步行出发，坐进一辆后驱跑车，在约 1.23 公里的环路上试试加速、入弯和手刹。远岸城市与大桥是背景，本次可探索范围限于东港。</p>
+ <p>完整解压 ZIP，双击最外层的 <b>Nightshift.exe</b>。</p><p>Windows x64 单人开发试玩版，游戏内提示为英文。提供完整离线包，无需安装虚幻编辑器。本版没有任务、联机或自动更新。</p>
+ <h3>下载校验　/　SHA-256</h3><code>2f7449f7cb0e7678c50ae5036d885596b6fecdcde874c354317d5eb7d670f377</code>
+ <a class="more" href="https://github.com/shimolinchi/NIGHTSHIFT-Official/releases/tag/v0.1.0">前往 GitHub 查看发布文件</a>
+</dialog>
+</body></html>
